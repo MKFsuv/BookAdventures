@@ -37,8 +37,7 @@ namespace BookAdventures
         {
             spriteBatch = new SpriteBatch(GraphicsDevice);
 
-            PlayerTexture = new Texture2D(GraphicsDevice, 1, 1);
-            PlayerTexture.SetData(new Color[] { Color.White });
+            PlayerTexture = Content.Load<Texture2D>("Player Assets//PlayerChar");
         }
 
         protected override void Update(GameTime gameTime)
