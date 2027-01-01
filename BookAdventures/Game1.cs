@@ -8,7 +8,7 @@ namespace BookAdventures
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch spriteBatch;
-        Player player;   
+        Player player;   // CHANGED: created in LoadContent instead
 
         public Game1()
         {
@@ -24,7 +24,7 @@ namespace BookAdventures
         {
             spriteBatch = new SpriteBatch(GraphicsDevice);
             Texture2D texture = Content.Load<Texture2D>("Player Assets/PlayerChar");
-            player = new Player(texture, new Vector2(100, 100));    
+            player = new Player(texture, new Vector2(100, 100));   // CHANGED
         }
 
         protected override void Update(GameTime gameTime)
@@ -40,6 +40,8 @@ namespace BookAdventures
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
+
+            starterScreen.DrawThis(spriteBatch);
 
             spriteBatch.Begin(samplerState: SamplerState.PointClamp);
             spriteBatch.Draw(player.texture, player.Rect, Color.White);   
