@@ -39,7 +39,7 @@ namespace BookAdventures
 
         public void playerDraw(Game1 game, SpriteBatch spriteBatch, Texture2D PlayerTexture)
         {
-            spriteBatch.Begin();
+            spriteBatch.Begin(samplerState: SamplerState.PointClamp);
 
             spriteBatch.Draw(PlayerTexture, new Rectangle(Playerx, Playery, 50, 50), Color.Red);
 
