@@ -37,7 +37,7 @@ namespace BookAdventures
             if (keys.IsKeyDown(Keys.D) && isGrounded) direction += 1;
             if (direction != 0)
             {
-                // Turning = pressing the opposite way to how we're moving
+                
                 bool isTurning = direction * velocity.X < 0;
                 float accel;
 
@@ -65,7 +65,9 @@ namespace BookAdventures
 
             // Jump
             if (keys.IsKeyDown(Keys.Space) && isGrounded)
+            {
                 velocity.Y = -JumpSpeed;
+            }
 
             // Gravity, then move
             velocity.Y += Gravity * dt;

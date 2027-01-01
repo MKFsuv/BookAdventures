@@ -8,7 +8,7 @@ namespace BookAdventures
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch spriteBatch;
-        Player player;   // CHANGED: created in LoadContent instead
+        Player player;   
 
         public Game1()
         {
@@ -24,7 +24,7 @@ namespace BookAdventures
         {
             spriteBatch = new SpriteBatch(GraphicsDevice);
             Texture2D texture = Content.Load<Texture2D>("Player Assets/PlayerChar");
-            player = new Player(texture, new Vector2(100, 100));   // CHANGED
+            player = new Player(texture, new Vector2(100, 100));    
         }
 
         protected override void Update(GameTime gameTime)
@@ -32,7 +32,7 @@ namespace BookAdventures
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
-            player.Update(gameTime);   // CHANGED
+            player.Update(gameTime);   
 
             base.Update(gameTime);
         }
@@ -42,7 +42,7 @@ namespace BookAdventures
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
             spriteBatch.Begin(samplerState: SamplerState.PointClamp);
-            spriteBatch.Draw(player.texture, player.Rect, Color.White);   // CHANGED
+            spriteBatch.Draw(player.texture, player.Rect, Color.White);   
             spriteBatch.End();
 
             base.Draw(gameTime);
