@@ -6,16 +6,16 @@ namespace BookAdventures
 {
     public class Game1 : Game
     {
+        Player player = new Player();
         private GraphicsDeviceManager _graphics;
         private SpriteBatch spriteBatch;
 
         Texture2D PlayerTexture;
 
 
-        //Variables//
+        //Variables
 
-        public int Playerx = 50;
-        public int Playery = 50; 
+
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -46,24 +46,8 @@ namespace BookAdventures
             
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
-            KeyboardState keyboardState = Keyboard.GetState();
-            if (keyboardState.IsKeyDown(Keys.D))
-                {
-                Playerx = Playerx + 10; 
-                }
-            if (keyboardState.IsKeyDown(Keys.A))
-            {
-                Playerx = Playerx - 10;
-            }
-            if (keyboardState.IsKeyDown(Keys.W))
-            {
-                Playery = Playery - 10;
-            }
-            if (keyboardState.IsKeyDown(Keys.S))
-            {
-                Playery = Playery + 10;
-            }
 
+            player.PlayerMovement();
 
             // TODO: Add your update logic here
 
@@ -74,11 +58,7 @@ namespace BookAdventures
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
-            spriteBatch.Begin();
-
-            spriteBatch.Draw(PlayerTexture, new Rectangle(Playerx, Playery, 50, 50), Color.Red);
-
-            spriteBatch.End();
+            player.playerDraw(this, spriteBatch, PlayerTexture);
 
             base.Draw(gameTime);
         }
