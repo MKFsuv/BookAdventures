@@ -6,15 +6,9 @@ namespace BookAdventures
 {
     public class Game1 : Game
     {
-        Player player = new Player();
         private GraphicsDeviceManager _graphics;
         private SpriteBatch spriteBatch;
-
-        Texture2D PlayerTexture;
-
-
-        //Variables
-
+        Player player;   // CHANGED: created in LoadContent instead
 
         public Game1()
         {
@@ -22,33 +16,23 @@ namespace BookAdventures
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
 
-            _graphics.PreferredBackBufferWidth = 1800; 
-            _graphics.PreferredBackBufferHeight = 1080; 
-        }
-
-        protected override void Initialize()
-        {
-            // TODO: Add your initialization logic here
-
-            base.Initialize();
+            _graphics.PreferredBackBufferWidth = 1800;
+            _graphics.PreferredBackBufferHeight = 1080;
         }
 
         protected override void LoadContent()
         {
             spriteBatch = new SpriteBatch(GraphicsDevice);
-
-            PlayerTexture = Content.Load<Texture2D>("Player Assets/PlayerChar");
+            Texture2D texture = Content.Load<Texture2D>("Player Assets/PlayerChar");
+            player = new Player(texture, new Vector2(100, 100));   // CHANGED
         }
 
         protected override void Update(GameTime gameTime)
         {
-            
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
-            player.PlayerMovement();
-
-            // TODO: Add your update logic here
+            player.Update(gameTime);   // CHANGED
 
             base.Update(gameTime);
         }
@@ -57,7 +41,9 @@ namespace BookAdventures
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
 
-            player.playerDraw(this, spriteBatch, PlayerTexture);
+            spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+            spriteBatch.Draw(player.texture, player.Rect, Color.White);   // CHANGED
+            spriteBatch.End();
 
             base.Draw(gameTime);
         }
