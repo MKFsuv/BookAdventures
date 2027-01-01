@@ -6,6 +6,7 @@ namespace BookAdventures
 {
     public class Game1 : Game
     {
+        StarterScreen starterScreen = new StarterScreen();
         private GraphicsDeviceManager _graphics;
         private SpriteBatch spriteBatch;
         Player player;   // CHANGED: created in LoadContent instead
@@ -25,6 +26,7 @@ namespace BookAdventures
             spriteBatch = new SpriteBatch(GraphicsDevice);
             Texture2D texture = Content.Load<Texture2D>("Player Assets/PlayerChar");
             player = new Player(texture, new Vector2(100, 100));   // CHANGED
+            starterScreen.LoadContent(Content, GraphicsDevice);
         }
 
         protected override void Update(GameTime gameTime)
