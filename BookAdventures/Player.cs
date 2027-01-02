@@ -15,7 +15,7 @@ namespace BookAdventures
         const float MoveSpeed = 600f;
         const float Gravity = 2000f;
         const float JumpSpeed = 800f;
-        const float GroundY = 900f;
+        const float GroundY = 1080f;
         const float Friction = 1000f;
         const float Acceleration = 1000f;
         const float TurnAcceleration = 1200f;
